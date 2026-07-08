@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIRA — Beauty Advice, Texted.</title>
+  <meta name="description" content="Your personal beauty assistant, right in your messages. No app. No download. Just text MIRA.">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/img/model-mobile-800.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" imagesrcset="assets/img/model-900.webp 900w, assets/img/model-1800.webp 1800w" imagesizes="72vw" media="(min-width: 761px)">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <a class="nav__logo" href="#top" aria-label="MIRA home">
+      <img src="assets/img/logo-480.webp" alt="MIRA" width="480" height="94">
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+      <a class="nav__join--mobile" href="#join">Join</a>
+    </nav>
+    <a class="nav__pill" href="#join">Join Waitlist</a>
+    <button class="nav__burger" id="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__inner">
+
+        <div class="hero__copy">
+          <img class="hero__orb" src="assets/img/orb-320.webp"
+               srcset="assets/img/orb-320.webp 320w, assets/img/orb-640.webp 640w"
+               sizes="(max-width: 760px) 130px, 19vw"
+               alt="" width="640" height="630" fetchpriority="low">
+          <h1 class="hero__h1">Beauty Advice,<br><em>Texted.</em></h1>
+          <p class="hero__sub">Your personal beauty assistant, right in your messages.</p>
+
+          <div class="hero__cta">
+            <button class="btn-primary" id="get-my-read" type="button">Get my read</button>
+            <!-- Form UI only — Beehiiv wiring deferred (see build brief). -->
+            <form class="capture" id="join" novalidate>
+              <label class="visually-hidden" for="hero-email">Email</label>
+              <input class="capture__input" id="hero-email" type="email" name="email"
+                     placeholder="Enter your email" autocomplete="email" required>
+              <button class="capture__btn" type="submit">Save my spot</button>
+            </form>
+            <p class="capture__note" hidden id="capture-note"></p>
+            <p class="hero__micro">No app. No download. Just text MIRA.</p>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="false">
+          <img class="hero__rings" src="assets/img/rings-2000.webp" alt="" width="2000" height="978" loading="eager" decoding="async">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/model-mobile-800.webp">
+            <img class="hero__model" src="assets/img/model-900.webp"
+                 srcset="assets/img/model-900.webp 900w, assets/img/model-1800.webp 1800w"
+                 sizes="72vw"
+                 alt="Model with dark curly hair and a holographic light streak across her eyes"
+                 width="1800" height="1389" fetchpriority="high">
+          </picture>
+
+          <div class="callout callout--tl">
+            <span class="callout__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
+            </span>
+            <h3 class="callout__label">Your best look, decoded</h3>
+            <p class="callout__sub">your face, hair, and coloring — read in full, then pointed one direction.</p>
+          </div>
+
+          <div class="callout callout--bl">
+            <span class="callout__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>
+            </span>
+            <h3 class="callout__label">Your shade, matched</h3>
+            <p class="callout__sub">your undertone read right — before you waste another $40.</p>
+          </div>
+
+          <div class="callout callout--tr">
+            <span class="callout__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M5.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
+            </span>
+            <h3 class="callout__label">Routines that actually work</h3>
+            <p class="callout__sub">hair and skin steps built for your type. nothing you don't need.</p>
+          </div>
+
+          <div class="callout callout--br">
+            <span class="callout__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c0 3.9-4 7-9 7-1 0-2-.1-2.9-.4L4 20l1.2-3.2C3.8 15.5 3 13.8 3 12c0-3.9 4-7 9-7s9 3.1 9 7z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+            </span>
+            <h3 class="callout__label">Style, directed</h3>
+            <p class="callout__sub">what to wear, what flatters, how to show up — head to toe.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== Section 2 — the proof: MIRA working, live ========== -->
+    <section class="demo" id="demo" aria-label="MIRA in action">
+      <div class="demo__inner">
+        <header class="demo__head">
+          <h2 class="section-h2">See a read happen.</h2>
+          <p class="section-sub">real questions. real verdicts. this is what texting MIRA feels like.</p>
+        </header>
+
+        <div class="phone" role="img" aria-label="A text conversation where MIRA gives specific beauty verdicts">
+          <div class="phone__notch" aria-hidden="true"></div>
+          <div class="phone__header" aria-hidden="true">
+            <span class="phone__avatar">M</span>
+            <span class="phone__name">MIRA</span>
+          </div>
+          <div class="phone__thread" id="demo-thread">
+            <p class="bubble bubble--user" data-delay="600">at sephora — rare beauty blush in “hope”?</p>
+            <p class="bubble bubble--mira" data-delay="1700" data-typing="true">skip hope. cool mauve on your warm-olive skin reads like a bruise, not a flush.</p>
+            <p class="bubble bubble--mira" data-delay="1900" data-typing="true">get “joy” instead. want me to show you on your face first?</p>
+            <p class="bubble bubble--user" data-delay="1100">omg yes</p>
+
+            <p class="thread-break" data-delay="1400" aria-hidden="true">later that week</p>
+
+            <p class="bubble bubble--user" data-delay="1200">why does my foundation always go cakey by noon??</p>
+            <p class="bubble bubble--mira" data-delay="1600" data-typing="true">it’s not the foundation. it’s the prep.</p>
+            <p class="bubble bubble--mira" data-delay="1800" data-typing="true">you’re layering over dry patches — powder’s got nothing to grip.</p>
+            <p class="bubble bubble--mira" data-delay="1900" data-typing="true">hydrating primer, press don’t rub. want the two exact products?</p>
+            <p class="bubble bubble--user" data-delay="1100">yes please</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Section 3 — how it works ========== -->
+    <section class="how" id="how-it-works" aria-label="How MIRA works">
+      <div class="how__inner">
+        <header class="how__head">
+          <h2 class="section-h2">Three texts. That’s it.</h2>
+          <p class="section-sub">no app. no appointment. no 40-minute quiz.</p>
+        </header>
+        <ol class="how__steps">
+          <li class="how-step reveal">
+            <span class="how-step__num" aria-hidden="true">1</span>
+            <h3 class="how-step__label">text a photo</h3>
+            <p class="how-step__sub">your face, a product, a screenshot, a tiktok — whatever you’re deciding on.</p>
+          </li>
+          <li class="how-step reveal">
+            <span class="how-step__num" aria-hidden="true">2</span>
+            <h3 class="how-step__label">MIRA reads it</h3>
+            <p class="how-step__sub">your coloring, your features, your hair — against what actually works for them.</p>
+          </li>
+          <li class="how-step reveal">
+            <span class="how-step__num" aria-hidden="true">3</span>
+            <h3 class="how-step__label">you get the verdict</h3>
+            <p class="how-step__sub">exact shades, exact products, exact steps. yours — not the algorithm’s.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== Section 4 — founder note (About) ========== -->
+    <section class="founder" id="about" aria-label="From the founder">
+      <div class="founder__inner reveal">
+        <p class="founder__kicker">From the Founder</p>
+        <blockquote class="founder__tease">
+          <p>“Because you were never the problem.<br>You were just never decoded.”</p>
+        </blockquote>
+        <details class="founder__full">
+          <summary>read the full note</summary>
+          <div class="founder__body">
+            <p>For a long time, I thought celebrities looked so good because they were simply better-looking—or had access to better products.</p>
+            <p>They don’t.</p>
+            <p>They have someone whose entire job is knowing what works for them. Someone who understands how hair, makeup, color, skin, and proportion interact to create a look that’s completely personal.</p>
+            <p>The rest of us are left trying to piece that knowledge together from TikTok, YouTube, Sephora, and endless recommendations—buying products that looked incredible on someone else and hoping they’ll do the same for us.</p>
+            <p>Most don’t.</p>
+            <p>Not because you’re bad at beauty. Because beauty advice was never built around you.</p>
+            <p>The problem was never that you needed another product. You needed someone to decode what actually works for your features, your coloring, your hair, and your proportions.</p>
+            <p>That expertise has always existed. It just hasn’t been accessible.</p>
+            <p>So I built MIRA.</p>
+            <p>The beauty industry sells products. MIRA gives you a stylist’s eye.</p>
+            <p>Text a photo, a product, a screenshot, or a TikTok, and MIRA gives you the kind of personalized guidance that used to belong only to people with stylists.</p>
+            <p>Because you were never the problem.</p>
+            <p>You were just never decoded.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========== Section 5 — final capture ========== -->
+    <section class="final" id="join-final" aria-label="Join the waitlist">
+      <div class="final__inner reveal">
+        <h2 class="final__h2">Your read is waiting.</h2>
+        <p class="section-sub">be one of the first 500 — founding members get first access when MIRA launches.</p>
+
+        <!-- Form UI only — Beehiiv wiring deferred (see build brief). -->
+        <form class="final__form" id="final-form" novalidate>
+          <label class="visually-hidden" for="final-email">Email</label>
+          <input class="final__input" id="final-email" type="email" name="email"
+                 placeholder="Enter your email" autocomplete="email" required>
+          <label class="visually-hidden" for="final-phone">Phone (optional)</label>
+          <input class="final__input" id="final-phone" type="tel" name="phone"
+                 placeholder="Phone — where MIRA texts you (optional)" autocomplete="tel">
+          <button class="btn-primary" type="submit">Save my spot</button>
+          <p class="final__note" id="final-note" hidden></p>
+        </form>
+
+        <div class="final__thanks" id="final-thanks" hidden>
+          <h3 class="final__thanks-h">you’re in.</h3>
+          <p>your spot is saved — and your first read is waiting when MIRA launches.</p>
+          <p class="final__thanks-sub">MIRA texts first when doors open. watch your messages.</p>
+          <!-- v1.5 hook: referral / waitlist-position mechanic renders here. Do not remove. -->
+          <div id="referral-hook" hidden></div>
+        </div>
+
+        <p class="final__trust">No spam. Just first access.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__brand">MIRA — Beauty Advice, Texted.</p>
+    <nav class="footer__links" aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </footer>
+
+  <!-- Sticky mobile CTA — appears after the hero scrolls away -->
+  <div class="sticky-cta" id="sticky-cta" hidden>
+    <span class="sticky-cta__text">your read is waiting</span>
+    <a class="sticky-cta__btn" href="#join-final">Join waitlist</a>
+  </div>
+
+  <!-- ========== Mini-read quiz (overlay, launched from "Get my read") ========== -->
+  <div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Your mini-read" hidden>
+    <div class="quiz__card">
+      <div class="quiz__top">
+        <div class="quiz__progress" aria-hidden="true">
+          <span class="quiz__dot" data-step="1"></span>
+          <span class="quiz__dot" data-step="2"></span>
+          <span class="quiz__dot" data-step="3"></span>
+          <span class="quiz__dot" data-step="4"></span>
+          <span class="quiz__dot" data-step="5"></span>
+        </div>
+        <button class="quiz__close" id="quiz-close" type="button" aria-label="Close quiz">&times;</button>
+      </div>
+
+      <div class="quiz__step" data-step="1">
+        <h3 class="quiz__q">your undertone situation?</h3>
+        <div class="quiz__options">
+          <button class="quiz__opt" type="button" data-q="undertone" data-v="warm">warm</button>
+          <button class="quiz__opt" type="button" data-q="undertone" data-v="cool">cool</button>
+          <button class="quiz__opt" type="button" data-q="undertone" data-v="neutral">neutral</button>
+          <button class="quiz__opt" type="button" data-q="undertone" data-v="no idea">no idea (that’s what i’m for)</button>
+        </div>
+      </div>
+
+      <div class="quiz__step" data-step="2" hidden>
+        <h3 class="quiz__q">your hair — what are we working with?</h3>
+        <div class="quiz__options">
+          <button class="quiz__opt" type="button" data-q="hair" data-v="straight">straight</button>
+          <button class="quiz__opt" type="button" data-q="hair" data-v="wavy">wavy</button>
+          <button class="quiz__opt" type="button" data-q="hair" data-v="curly">curly</button>
+          <button class="quiz__opt" type="button" data-q="hair" data-v="coily">coily</button>
+          <button class="quiz__opt" type="button" data-q="hair" data-v="color-treated">color-treated</button>
+        </div>
+      </div>
+
+      <div class="quiz__step" data-step="3" hidden>
+        <h3 class="quiz__q">what frustrates you most right now?</h3>
+        <div class="quiz__options">
+          <button class="quiz__opt" type="button" data-q="frustration" data-v="shade never matches">my shade never matches</button>
+          <button class="quiz__opt" type="button" data-q="frustration" data-v="hair won't behave">my hair won’t behave</button>
+          <button class="quiz__opt" type="button" data-q="frustration" data-v="don't know what suits me">i don’t know what suits me</button>
+          <button class="quiz__opt" type="button" data-q="frustration" data-v="waste money">i waste money on the wrong products</button>
+        </div>
+      </div>
+
+      <div class="quiz__step" data-step="4" hidden>
+        <h3 class="quiz__q">your read’s almost ready. where do i send your spot?</h3>
+        <p class="quiz__hint">your first read is waiting when MIRA launches.</p>
+        <form class="quiz__form" id="quiz-email-form" novalidate>
+          <label class="visually-hidden" for="quiz-email">Email</label>
+          <input class="quiz__input" id="quiz-email" type="email" name="email"
+                 placeholder="Enter your email" autocomplete="email" required>
+          <button class="btn-primary" type="submit">Save my spot</button>
+          <p class="quiz__err" id="quiz-email-err" hidden>that email doesn’t look right — try again?</p>
+        </form>
+      </div>
+
+      <div class="quiz__step" data-step="5" hidden>
+        <h3 class="quiz__q">what do you want most?</h3>
+        <div class="quiz__options">
+          <button class="quiz__opt" type="button" data-q="goal" data-v="put-together daily">look put-together daily</button>
+          <button class="quiz__opt" type="button" data-q="goal" data-v="one big event">nail one big event</button>
+          <button class="quiz__opt" type="button" data-q="goal" data-v="stop wasting money">stop wasting money</button>
+          <button class="quiz__opt" type="button" data-q="goal" data-v="full glow-up">a full glow-up</button>
+        </div>
+      </div>
+
+      <div class="quiz__step" data-step="phone" hidden>
+        <h3 class="quiz__q">last thing — where should MIRA text you?</h3>
+        <form class="quiz__form" id="quiz-phone-form" novalidate>
+          <label class="visually-hidden" for="quiz-phone">Phone</label>
+          <input class="quiz__input" id="quiz-phone" type="tel" name="phone"
+                 placeholder="Phone number" autocomplete="tel">
+          <button class="btn-primary" type="submit">Save my spot</button>
+          <button class="quiz__skip-btn" id="quiz-phone-skip" type="button">skip — email is enough</button>
+        </form>
+      </div>
+
+      <div class="quiz__step" data-step="done" hidden>
+        <h3 class="quiz__q">you’re in.</h3>
+        <p class="quiz__hint">your read is saved. MIRA texts first when doors open.</p>
+        <!-- v1.5 hook: quiz result-card / referral mechanic renders here. -->
+        <button class="btn-primary" id="quiz-done-close" type="button">done</button>
+      </div>
+
+      <a class="quiz__skip" href="#join-final" id="quiz-skip">just join with email instead</a>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

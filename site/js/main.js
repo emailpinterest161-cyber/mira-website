@@ -1,0 +1,226 @@
+// MIRA waitlist — interactions.
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Mobile nav ----------
+const burger = document.getElementById('nav-burger');
+const navLinks = document.getElementById('nav-links');
+
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('is-open');
+  burger.setAttribute('aria-expanded', String(open));
+});
+
+navLinks.addEventListener('click', (e) => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// ---------- Viewport triggers ----------
+// One rAF-throttled scroll pass drives reveals, the demo, and the sticky bar.
+// (Deliberately not IntersectionObserver — it proved unreliable in embedded
+// webviews, and a missed callback would leave content invisible.)
+const viewH = () => window.innerHeight || document.documentElement.clientHeight;
+// true once the element has reached (or been scrolled past) the trigger line —
+// jumping past via an anchor link must still count, or content stays hidden
+const enteredView = (el, frac = 0.85) => el.getBoundingClientRect().top < viewH() * frac;
+
+const revealEls = new Set(document.querySelectorAll('.reveal'));
+const heroSection = document.querySelector('.hero');
+const finalSection = document.getElementById('join-final');
+const stickyCta = document.getElementById('sticky-cta');
+const thread = document.getElementById('demo-thread');
+let demoStarted = false;
+
+if (reducedMotion) {
+  revealEls.forEach((el) => el.classList.add('is-visible'));
+  revealEls.clear();
+}
+if (stickyCta) stickyCta.hidden = false;
+
+function viewportTick() {
+  revealEls.forEach((el) => {
+    if (enteredView(el)) {
+      el.classList.add('is-visible');
+      revealEls.delete(el);
+    }
+  });
+
+  if (thread && !demoStarted && enteredView(thread, 0.7)) {
+    demoStarted = true;
+    if (reducedMotion) {
+      Array.from(thread.children).forEach((el) => el.classList.add('is-shown'));
+    } else {
+      playThread();
+    }
+  }
+
+  if (stickyCta) {
+    const pastHero = heroSection.getBoundingClientRect().bottom < viewH() * 0.2;
+    const overFinal = finalSection.getBoundingClientRect().top < viewH() * 0.85;
+    stickyCta.classList.toggle('is-active', pastHero && !overFinal && quiz.hidden);
+  }
+}
+
+let tickQueued = false;
+function queueTick() {
+  if (tickQueued) return;
+  tickQueued = true;
+  requestAnimationFrame(() => { tickQueued = false; viewportTick(); });
+}
+window.addEventListener('scroll', queueTick, { passive: true });
+window.addEventListener('resize', queueTick, { passive: true });
+// Heartbeat: some embedded webviews suppress scroll/rAF callbacks entirely;
+// a timer is the one driver that fires everywhere. Three rect reads per tick — negligible.
+setInterval(viewportTick, 300);
+
+// ---------- Animated iMessage demo ----------
+// Bubbles play in sequence once the phone scrolls into view; MIRA's messages
+// get a typing indicator first.
+async function playThread() {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  for (const el of Array.from(thread.children)) {
+    const delay = Number(el.dataset.delay || 900);
+    if (el.dataset.typing) {
+      const typing = document.createElement('span');
+      typing.className = 'typing';
+      typing.setAttribute('aria-hidden', 'true');
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      thread.insertBefore(typing, el);
+      await wait(delay);
+      typing.remove();
+    } else {
+      await wait(delay);
+    }
+    el.classList.add('is-shown');
+  }
+}
+
+// ---------- Capture forms (UI only — Beehiiv wiring deferred) ----------
+// Answers + contact are held in `lead`; the later Beehiiv pass POSTs this shape.
+const lead = { undertone: null, hair: null, frustration: null, goal: null, email: null, phone: null };
+
+const validEmail = (input) => input.checkValidity() && input.value.trim() !== '';
+
+// Hero capture — quick path
+document.getElementById('join').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const note = document.getElementById('capture-note');
+  const email = document.getElementById('hero-email');
+  if (!validEmail(email)) {
+    note.textContent = 'that email doesn’t look right — try again?';
+    note.hidden = false;
+    email.focus();
+    return;
+  }
+  lead.email = email.value.trim();
+  note.textContent = 'you’re in — your read is saved for launch. 💌';
+  note.hidden = false;
+  email.value = '';
+});
+
+// Final capture — email + optional phone → thank-you state
+const finalForm = document.getElementById('final-form');
+finalForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const note = document.getElementById('final-note');
+  const email = document.getElementById('final-email');
+  const phone = document.getElementById('final-phone');
+  if (!validEmail(email)) {
+    note.textContent = 'that email doesn’t look right — try again?';
+    note.hidden = false;
+    email.focus();
+    return;
+  }
+  lead.email = email.value.trim();
+  lead.phone = phone.value.trim() || lead.phone;
+  finalForm.hidden = true;
+  document.getElementById('final-thanks').hidden = false;
+});
+
+// ---------- Mini-read quiz ----------
+const quiz = document.getElementById('quiz');
+const quizSteps = Array.from(quiz.querySelectorAll('.quiz__step'));
+const quizDots = Array.from(quiz.querySelectorAll('.quiz__dot'));
+const stepOrder = ['1', '2', '3', '4', '5', 'phone', 'done'];
+let stepIndex = 0;
+let lastFocused = null;
+
+function showStep(index) {
+  stepIndex = index;
+  const id = stepOrder[index];
+  quizSteps.forEach((s) => { s.hidden = s.dataset.step !== id; });
+  // progress dots track the 5 numbered steps; phone/done keep all lit
+  const numeric = Number(id);
+  quizDots.forEach((dot, i) => {
+    const n = i + 1;
+    dot.classList.toggle('is-done', Number.isNaN(numeric) ? true : n < numeric);
+    dot.classList.toggle('is-current', !Number.isNaN(numeric) && n === numeric);
+  });
+  const focusTarget = quiz.querySelector(`.quiz__step[data-step="${id}"] .quiz__opt, .quiz__step[data-step="${id}"] input, .quiz__step[data-step="${id}"] button`);
+  if (focusTarget) focusTarget.focus();
+}
+
+function openQuiz() {
+  lastFocused = document.activeElement;
+  quiz.hidden = false;
+  document.body.classList.add('quiz-open');
+  queueTick();
+  showStep(0);
+}
+
+function closeQuiz() {
+  quiz.hidden = true;
+  document.body.classList.remove('quiz-open');
+  queueTick();
+  if (lastFocused) lastFocused.focus();
+}
+
+document.getElementById('get-my-read').addEventListener('click', openQuiz);
+document.getElementById('quiz-close').addEventListener('click', closeQuiz);
+document.getElementById('quiz-done-close').addEventListener('click', closeQuiz);
+document.getElementById('quiz-skip').addEventListener('click', closeQuiz);
+quiz.addEventListener('click', (e) => { if (e.target === quiz) closeQuiz(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !quiz.hidden) closeQuiz();
+});
+
+// answer taps advance after a beat so the picked state reads
+quiz.querySelectorAll('.quiz__opt').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    lead[btn.dataset.q] = btn.dataset.v;
+    btn.parentElement.querySelectorAll('.quiz__opt').forEach((b) => b.classList.remove('is-picked'));
+    btn.classList.add('is-picked');
+    setTimeout(() => showStep(stepIndex + 1), reducedMotion ? 0 : 220);
+  });
+});
+
+// step 4 — email capture
+document.getElementById('quiz-email-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('quiz-email');
+  const err = document.getElementById('quiz-email-err');
+  if (!validEmail(email)) {
+    err.hidden = false;
+    email.focus();
+    return;
+  }
+  err.hidden = true;
+  lead.email = email.value.trim();
+  showStep(stepIndex + 1);
+});
+
+// phone step — optional
+document.getElementById('quiz-phone-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  lead.phone = document.getElementById('quiz-phone').value.trim() || null;
+  showStep(stepOrder.indexOf('done'));
+});
+document.getElementById('quiz-phone-skip').addEventListener('click', () => {
+  showStep(stepOrder.indexOf('done'));
+});
+
+// initial pass — reveal anything already on screen
+viewportTick();
