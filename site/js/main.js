@@ -2,6 +2,34 @@
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ---------- Message-match hero variants (?v=) ----------
+// H1 + subhead only, no layout restructure. Unknown/absent param keeps the
+// 🔒 default "Beauty Advice, Texted." Variants are never indexed — canonical stays "/".
+const HERO_VARIANTS = {
+  shade: {
+    h1: 'Your shade, matched.',
+    sub: 'stop guessing at the counter. MIRA reads your undertone from one photo.',
+  },
+  cakey: {
+    h1: 'Cakey by noon? It’s not the foundation.',
+    sub: 'MIRA reads what your skin actually needs — from one photo.',
+  },
+  curls: {
+    h1: 'Curls that finally clump right.',
+    sub: 'your hair, actually read — routine included.',
+  },
+};
+
+(function applyHeroVariant() {
+  const key = new URLSearchParams(window.location.search).get('v');
+  const variant = key && HERO_VARIANTS[key];
+  if (!variant) return;
+  const h1 = document.querySelector('.hero__h1');
+  const sub = document.querySelector('.hero__sub');
+  if (h1) h1.textContent = variant.h1;
+  if (sub) sub.textContent = variant.sub;
+})();
+
 // ---------- Mobile nav ----------
 const burger = document.getElementById('nav-burger');
 const navLinks = document.getElementById('nav-links');
