@@ -100,7 +100,7 @@ async function playThread() {
 
 // ---------- Capture forms (UI only — Beehiiv wiring deferred) ----------
 // Answers + contact are held in `lead`; the later Beehiiv pass POSTs this shape.
-const lead = { undertone: null, hair: null, frustration: null, goal: null, email: null, phone: null };
+const lead = { undertone: null, hair: null, frustration: null, goal: null, email: null, phone: null, consent_ts: null };
 
 const validEmail = (input) => input.checkValidity() && input.value.trim() !== '';
 
@@ -135,7 +135,11 @@ finalForm.addEventListener('submit', (e) => {
     return;
   }
   lead.email = email.value.trim();
-  lead.phone = phone.value.trim() || lead.phone;
+  const finalPhone = phone.value.trim();
+  if (finalPhone) {
+    lead.phone = finalPhone;
+    lead.consent_ts = new Date().toISOString();
+  }
   finalForm.hidden = true;
   document.getElementById('final-thanks').hidden = false;
 });
@@ -215,7 +219,9 @@ document.getElementById('quiz-email-form').addEventListener('submit', (e) => {
 // phone step — optional
 document.getElementById('quiz-phone-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  lead.phone = document.getElementById('quiz-phone').value.trim() || null;
+  const quizPhone = document.getElementById('quiz-phone').value.trim();
+  lead.phone = quizPhone || null;
+  if (quizPhone) lead.consent_ts = new Date().toISOString();
   showStep(stepOrder.indexOf('done'));
 });
 document.getElementById('quiz-phone-skip').addEventListener('click', () => {

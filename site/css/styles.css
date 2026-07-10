@@ -868,6 +868,13 @@ body::after {
   color: var(--ink-soft);
 }
 
+.final__consent {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
 .final__thanks { margin-top: 26px; }
 .final__thanks-h {
   margin: 0 0 8px;
@@ -1088,6 +1095,13 @@ body::after {
   margin: 0;
   font-size: 13.5px;
   color: #A0466B;
+}
+
+.quiz__consent {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-faint);
 }
 
 .quiz__skip-btn {
