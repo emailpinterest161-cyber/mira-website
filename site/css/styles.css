@@ -838,6 +838,30 @@ body::after {
   color: var(--ink);
 }
 
+.founder__signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.founder__portrait {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.founder__signature-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
 .founder__full summary {
   display: inline-block;
   font-size: 15px;
