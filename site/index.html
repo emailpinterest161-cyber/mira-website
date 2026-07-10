@@ -69,6 +69,23 @@
             <button class="hero__chip" type="button" data-q="undertone" data-v="no idea">no idea (that’s what i’m for)</button>
           </div>
 
+          <!-- Mobile-only (≤760px): compact proof, visible in the first viewport. Desktop keeps the mockup composition untouched — this stays display:none there. -->
+          <div class="hero__demo-compact">
+            <div class="phone phone--compact" role="img" aria-label="A text conversation where MIRA gives a specific beauty verdict">
+              <div class="phone__notch" aria-hidden="true"></div>
+              <div class="phone__header" aria-hidden="true">
+                <span class="phone__avatar">M</span>
+                <span class="phone__name">MIRA</span>
+              </div>
+              <div class="phone__thread" id="demo-thread-compact">
+                <p class="bubble bubble--user" data-delay="600">at sephora — rare beauty blush in “hope”?</p>
+                <p class="bubble bubble--mira" data-delay="1700" data-typing="true"><span class="verdict">skip hope.</span> cool mauve on your warm-olive skin reads like a bruise, not a flush.</p>
+                <p class="bubble bubble--mira" data-delay="1900" data-typing="true">get “joy” instead. want me to show you on your face first?</p>
+                <p class="bubble bubble--user" data-delay="1100">omg yes</p>
+              </div>
+            </div>
+          </div>
+
           <div class="hero__cta">
             <button class="btn-primary" id="get-my-read" type="button">Get my read</button>
             <!-- Form UI only — Beehiiv wiring deferred (see build brief). -->

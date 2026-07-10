@@ -81,7 +81,7 @@ function viewportTick() {
     if (reducedMotion) {
       Array.from(thread.children).forEach((el) => el.classList.add('is-shown'));
     } else {
-      playThread();
+      playThread(thread);
     }
   }
 
@@ -105,24 +105,36 @@ window.addEventListener('resize', queueTick, { passive: true });
 setInterval(viewportTick, 300);
 
 // ---------- Animated iMessage demo ----------
-// Bubbles play in sequence once the phone scrolls into view; MIRA's messages
-// get a typing indicator first.
-async function playThread() {
+// Bubbles play in sequence once the phone scrolls into view (or on load, for
+// the compact hero copy); MIRA's messages get a typing indicator first.
+// Shared by #demo-thread and #demo-thread-compact — same driver, two instances.
+async function playThread(threadEl) {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  for (const el of Array.from(thread.children)) {
+  for (const el of Array.from(threadEl.children)) {
     const delay = Number(el.dataset.delay || 900);
     if (el.dataset.typing) {
       const typing = document.createElement('span');
       typing.className = 'typing';
       typing.setAttribute('aria-hidden', 'true');
       typing.innerHTML = '<span></span><span></span><span></span>';
-      thread.insertBefore(typing, el);
+      threadEl.insertBefore(typing, el);
       await wait(delay);
       typing.remove();
     } else {
       await wait(delay);
     }
     el.classList.add('is-shown');
+  }
+}
+
+// Compact hero demo — mobile-only (≤760px), auto-plays on load since it's
+// already in the first viewport (no scroll-trigger needed).
+const compactThread = document.getElementById('demo-thread-compact');
+if (compactThread && window.matchMedia('(max-width: 760px)').matches) {
+  if (reducedMotion) {
+    Array.from(compactThread.children).forEach((el) => el.classList.add('is-shown'));
+  } else {
+    playThread(compactThread);
   }
 }
 

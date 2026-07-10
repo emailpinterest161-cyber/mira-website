@@ -330,6 +330,9 @@ body::after {
   color: var(--text-faint);
 }
 
+/* Mobile demo-first hero (Step 8) — hidden on desktop, the mockup composition is untouched there. */
+.hero__demo-compact { display: none; }
+
 /* Right side — the model commands the frame */
 
 .hero__visual {
@@ -491,14 +494,29 @@ body::after {
 
   .hero__sub { margin-bottom: 24px; }
 
+  /* Demo-first: the compact thread sits in the first viewport, right after the chips. */
+  .hero__demo-compact {
+    display: block;
+    margin: 20px 0 4px;
+  }
+  .phone--compact {
+    max-width: none;
+    padding: 14px 14px 18px;
+    border-radius: 28px;
+  }
+  .phone--compact .phone__notch { margin-bottom: 8px; }
+  .phone--compact .phone__header { padding-bottom: 8px; margin-bottom: 10px; }
+  .phone--compact .phone__thread { min-height: 0; gap: 6px; }
+
   .hero__cta { max-width: none; }
 
-  /* The model as a full-bleed anchor; chips overlap her lower edge */
+  /* Model art steps back to a smaller, lower editorial moment — the compact
+     demo above is the mobile hero's proof now, not the full-bleed portrait. */
   .hero__visual {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    margin-top: 18px;
+    margin-top: 8px;
   }
 
   .hero__rings {
@@ -519,7 +537,7 @@ body::after {
     right: auto;
     display: block;
     width: 100%;
-    height: min(118vw, 500px);
+    height: min(62vw, 280px);
     object-fit: cover;
     object-position: top center;
   }
@@ -552,7 +570,7 @@ body::after {
   .callout__label { margin: 0 0 2px; }
   .callout__sub { font-size: 13px; }
 
-  .callout--tl { order: 1; margin-top: -56px; position: relative; z-index: 3; }
+  .callout--tl { order: 1; margin-top: 4px; position: relative; z-index: 3; }
   .callout--bl { order: 2; }
   .callout--tr { order: 3; }
   .callout--br { order: 4; margin-bottom: 34px; }
