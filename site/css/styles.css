@@ -292,6 +292,38 @@ body::after {
   color: var(--ink-soft);
 }
 
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.hero__chip {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 28, 71, 0.14);
+  background: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.hero__chip:hover {
+  border-color: var(--lilac-deep);
+  background: #fff;
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.hero__chip.is-picked {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
 .hero__micro {
   margin: 18px 0 0;
   font-size: 15px;
@@ -445,6 +477,14 @@ body::after {
   .hero__orb {
     width: 108px;
     margin: 0 0 -16px -6px;
+  }
+
+  .hero__chips {
+    gap: 8px;
+  }
+  .hero__chip {
+    flex: 1 1 calc(50% - 4px);
+    text-align: center;
   }
 
   .hero__h1 { font-size: clamp(46px, 13vw, 60px); }

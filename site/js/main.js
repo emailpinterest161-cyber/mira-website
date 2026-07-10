@@ -167,12 +167,12 @@ function showStep(index) {
   if (focusTarget) focusTarget.focus();
 }
 
-function openQuiz() {
+function openQuiz(startId = '1') {
   lastFocused = document.activeElement;
   quiz.hidden = false;
   document.body.classList.add('quiz-open');
   queueTick();
-  showStep(0);
+  showStep(stepOrder.indexOf(startId));
 }
 
 function closeQuiz() {
@@ -182,7 +182,20 @@ function closeQuiz() {
   if (lastFocused) lastFocused.focus();
 }
 
-document.getElementById('get-my-read').addEventListener('click', openQuiz);
+document.getElementById('get-my-read').addEventListener('click', () => openQuiz());
+
+// hero Q1 chips — pre-fill undertone, skip straight to quiz step 2
+document.querySelectorAll('.hero__chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    lead.undertone = chip.dataset.v;
+    document.querySelectorAll('.hero__chip').forEach((c) => c.classList.remove('is-picked'));
+    chip.classList.add('is-picked');
+    quiz.querySelectorAll('.quiz__step[data-step="1"] .quiz__opt').forEach((opt) => {
+      opt.classList.toggle('is-picked', opt.dataset.v === chip.dataset.v);
+    });
+    openQuiz('2');
+  });
+});
 document.getElementById('quiz-close').addEventListener('click', closeQuiz);
 document.getElementById('quiz-done-close').addEventListener('click', closeQuiz);
 document.getElementById('quiz-skip').addEventListener('click', closeQuiz);
