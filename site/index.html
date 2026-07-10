@@ -244,6 +244,8 @@
           <p class="final__thanks-sub">MIRA texts first when doors open. watch your messages.</p>
           <!-- v1.5 hook: referral / waitlist-position mechanic renders here. Do not remove. -->
           <div id="referral-hook" hidden></div>
+          <!-- v1.5: shareable result card renders [Season] · [Venus] · [Execution] from profile_seeds. Do not remove. -->
+          <div id="result-card-hook" hidden></div>
         </div>
 
         <p class="final__trust">No spam. Just first access.</p>
@@ -346,8 +348,9 @@
 
       <div class="quiz__step" data-step="done" hidden>
         <h3 class="quiz__q">you’re in.</h3>
-        <p class="quiz__hint">your read is saved. MIRA texts first when doors open.</p>
-        <!-- v1.5 hook: quiz result-card / referral mechanic renders here. -->
+        <p class="quiz__hint" id="quiz-readback">your read is saved. MIRA texts first when doors open.</p>
+        <!-- v1.5: shareable result card renders [Season] · [Venus] · [Execution] from profile_seeds. Do not remove. -->
+        <div id="result-card-hook" hidden></div>
         <button class="btn-primary" id="quiz-done-close" type="button">done</button>
       </div>
 

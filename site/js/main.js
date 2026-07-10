@@ -100,7 +100,20 @@ async function playThread() {
 
 // ---------- Capture forms (UI only — Beehiiv wiring deferred) ----------
 // Answers + contact are held in `lead`; the later Beehiiv pass POSTs this shape.
-const lead = { undertone: null, hair: null, frustration: null, goal: null, email: null, phone: null, consent_ts: null };
+// `profile_seeds` is reserved for the v6 stacked identity ([Season] · [Venus] · [Execution]) —
+// the quiz can't produce real values yet (Venus needs birth data, Execution needs photos).
+// Mapping note for when that lands: undertone seeds the season axis, hair seeds the execution-texture axis.
+const lead = {
+  capture_version: 2,
+  undertone: null,
+  hair: null,
+  frustration: null,
+  goal: null,
+  email: '',
+  phone: '',
+  consent_ts: null,
+  profile_seeds: { season: null, venus: null, execution: null },
+};
 
 const validEmail = (input) => input.checkValidity() && input.value.trim() !== '';
 
@@ -152,6 +165,45 @@ const stepOrder = ['1', '2', '3', '4', '5', 'phone', 'done'];
 let stepIndex = 0;
 let lastFocused = null;
 
+// ---------- Read-back copy ----------
+const FRUSTRATION_ECHO = {
+  'shade never matches': 'shades that keep missing',
+  "hair won't behave": 'hair that won’t listen',
+  "don't know what suits me": 'no one’s ever told you what suits you',
+  'waste money': 'money spent on other people’s products',
+};
+
+function undertoneSegment(value) {
+  if (value === 'no idea') return 'undertone: unread — yet.';
+  return `${value} undertone.`;
+}
+
+function buildReadback() {
+  const hairPart = lead.hair ? `${lead.hair} hair.` : '';
+  const echo = FRUSTRATION_ECHO[lead.frustration] || '';
+  return `${undertoneSegment(lead.undertone)} ${hairPart} ${echo} — you’re exactly who MIRA reads best. your full read texts first.`;
+}
+
+// ---------- localStorage resume ----------
+const RESUME_KEY = 'mira_read_v2';
+
+function saveProgress() {
+  try {
+    localStorage.setItem(RESUME_KEY, JSON.stringify({ lead, stepIndex }));
+  } catch (err) { /* storage unavailable (private mode, quota) — resume just won't work */ }
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(RESUME_KEY); } catch (err) { /* no-op */ }
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(RESUME_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) { return null; }
+}
+
 function showStep(index) {
   stepIndex = index;
   const id = stepOrder[index];
@@ -165,6 +217,14 @@ function showStep(index) {
   });
   const focusTarget = quiz.querySelector(`.quiz__step[data-step="${id}"] .quiz__opt, .quiz__step[data-step="${id}"] input, .quiz__step[data-step="${id}"] button`);
   if (focusTarget) focusTarget.focus();
+
+  if (id === 'done') {
+    const readback = document.getElementById('quiz-readback');
+    if (readback) readback.textContent = buildReadback();
+    clearProgress();
+  } else {
+    saveProgress();
+  }
 }
 
 function openQuiz(startId = '1') {
@@ -233,13 +293,38 @@ document.getElementById('quiz-email-form').addEventListener('submit', (e) => {
 document.getElementById('quiz-phone-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const quizPhone = document.getElementById('quiz-phone').value.trim();
-  lead.phone = quizPhone || null;
+  lead.phone = quizPhone || '';
   if (quizPhone) lead.consent_ts = new Date().toISOString();
   showStep(stepOrder.indexOf('done'));
 });
 document.getElementById('quiz-phone-skip').addEventListener('click', () => {
   showStep(stepOrder.indexOf('done'));
 });
+
+// resume mid-quiz progress from a previous visit (or a refresh)
+(function restoreProgress() {
+  const saved = loadProgress();
+  if (!saved || !saved.lead) return;
+  Object.assign(lead, saved.lead);
+
+  ['undertone', 'hair', 'frustration', 'goal'].forEach((q) => {
+    if (!lead[q]) return;
+    quiz.querySelectorAll(`.quiz__opt[data-q="${q}"]`).forEach((opt) => {
+      opt.classList.toggle('is-picked', opt.dataset.v === lead[q]);
+    });
+  });
+  if (lead.undertone) {
+    document.querySelectorAll('.hero__chip').forEach((c) => {
+      c.classList.toggle('is-picked', c.dataset.v === lead.undertone);
+    });
+  }
+
+  const resumeIndex = typeof saved.stepIndex === 'number' ? saved.stepIndex : 0;
+  const resumeId = stepOrder[resumeIndex];
+  if (resumeIndex > 0 && resumeId && resumeId !== 'done') {
+    openQuiz(resumeId);
+  }
+})();
 
 // initial pass — reveal anything already on screen
 viewportTick();
