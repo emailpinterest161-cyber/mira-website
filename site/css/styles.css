@@ -696,6 +696,14 @@ body::after {
   border-bottom-right-radius: 6px;
 }
 
+/* Verdict stamp — one repeatable mark for MIRA's key call in a message.
+   currentColor keeps it legible wherever it's reused (white on the purple
+   bubble now; ink-colored on light backgrounds later on SEO CTAs / the result card). */
+.verdict {
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 1px;
+}
+
 .thread-break {
   align-self: center;
   margin: 8px 0 2px;
